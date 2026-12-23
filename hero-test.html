@@ -461,11 +461,11 @@ section { padding-block: clamp(80px, 11vw, 160px); }
 .open { display: flex; flex-direction: column; min-height: max(660px, min(100svh, 1040px)); padding: 0; color: var(--cream); }
 .open__pic { position: relative; isolation: isolate; flex: 1; display: flex; overflow: hidden; background: var(--forest); }
 .open__pic > img { position: absolute; z-index: -2; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); max-width: none; object-fit: cover; object-position: 50% 78%; filter: blur(max(1.6px, .13vw)); }
-.open__pic::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse 60% 56% at 50% 50%, rgba(18, 34, 24, .46), transparent), linear-gradient(rgba(22, 40, 29, .74), rgba(22, 40, 29, .42) 45%, rgba(22, 40, 29, .66)); }
+.open__pic::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse 60% 56% at 50% 50%, rgba(18, 34, 24, .56), transparent), linear-gradient(rgba(22, 40, 29, .72), rgba(22, 40, 29, .34) 45%, rgba(22, 40, 29, .36)); }
 .open__in { display: flex; flex-direction: column; align-items: center; width: 100%; margin-block: auto; padding: 120px var(--side) 64px; text-align: center; }
 .open h1 { font: 500 clamp(48px, 7.2vw, 120px)/.98 var(--serif); letter-spacing: -.02em; }
 .open h1 span { display: block; }
-.open__in p { margin-top: 24px; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.5; text-wrap: balance; }
+.open__in p { margin-top: 24px; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.5; text-wrap: balance; text-shadow: 0 0 14px rgba(12, 24, 16, .75), 0 1px 3px rgba(12, 24, 16, .5); }
 .open__in .btn { min-height: 54px; margin-top: 32px; padding: 0 32px; font-size: 15px; }
 .strip { display: grid; grid-template-columns: 1fr 1fr; padding-inline: max(var(--side), calc(50vw - 760px)); background: #18291e; }
 .strip a { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 4px clamp(14px, 1.5vw, 26px); align-items: center; min-height: 112px; padding: 16px 0; text-decoration: none; }
@@ -523,7 +523,7 @@ section { padding-block: clamp(80px, 11vw, 160px); }
 <main id="top">
   <section class="open" aria-labelledby="hero-h">
     <div class="open__pic">
-      <img src="img/hero-lot-1637.webp" srcset="img/hero-lot-1100.webp 1100w, img/hero-lot-1637.webp 1637w" sizes="max(100vw, 130vh)" alt="A white truck carrying a blue roll-off dumpster, beside two more blue dumpsters in a parking lot" width="1637" height="960" fetchpriority="high">
+      <img src="img/hero-green-1637.webp" srcset="img/hero-green-1100.webp 1100w, img/hero-green-1637.webp 1637w" sizes="max(100vw, 130vh)" alt="A white truck carrying a green roll-off dumpster, beside two more green dumpsters in a parking lot" width="1637" height="960" fetchpriority="high">
       <div class="open__in">
         <h1 id="hero-h"><span>A Cleaner Start</span> <span>To Every <em>Project.</em></span></h1>
         <p>Roll-off dumpsters for homes and job sites across the Bay Area.</p>
