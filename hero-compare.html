@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Halo Hauling: original and test hero</title>
+<title>Halo Hauling: three heroes compared</title>
 <link rel="icon" href="favicon.png">
 <style>
 * { box-sizing: border-box; margin: 0; }
@@ -13,43 +13,45 @@ h1 { font-size: 26px; line-height: 1.2; }
 h1 + p { margin-top: 4px; color: #4d5747; }
 h2 { font-size: 20px; }
 h3 { margin: 40px 0 12px; font-size: 17px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
-.pair.phone { max-width: 860px; }
+.pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); }
+.pair.phone { max-width: 1240px; }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
 .head a { color: inherit; text-underline-offset: 4px; }
 .view { position: relative; overflow: hidden; border: 1px solid #b9c0b2; }
 .view iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
-table { width: 100%; max-width: 1100px; border-collapse: collapse; }
+table { width: 100%; max-width: 1400px; border-collapse: collapse; }
 th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid #d5d9cf; text-align: left; vertical-align: top; }
 th[scope=row] { width: 9em; }
 @media (max-width: 700px) { .pair:not(.phone) { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<h1>Original and test hero</h1>
+<h1>Original, blend and test</h1>
 <p>Scroll inside any window to see more of that page.</p>
 
 <h3>Desktop, 1440 by 900</h3>
 <div class="pair">
   <div><div class="head"><h2>Original</h2><a href="index.html" target="_blank">Open full size</a></div><div class="view" data-w="1440" data-h="900"><iframe src="index.html" title="Original on desktop"></iframe></div></div>
+  <div><div class="head"><h2>Blend</h2><a href="hero-blend.html" target="_blank">Open full size</a></div><div class="view" data-w="1440" data-h="900"><iframe src="hero-blend.html" title="Blend on desktop"></iframe></div></div>
   <div><div class="head"><h2>Test</h2><a href="hero-test.html" target="_blank">Open full size</a></div><div class="view" data-w="1440" data-h="900"><iframe src="hero-test.html" title="Test on desktop"></iframe></div></div>
 </div>
 
 <h3>Phone, 390 by 844</h3>
 <div class="pair phone">
   <div><div class="head"><h2>Original</h2></div><div class="view" data-w="390" data-h="844"><iframe src="index.html" title="Original on a phone"></iframe></div></div>
+  <div><div class="head"><h2>Blend</h2></div><div class="view" data-w="390" data-h="844"><iframe src="hero-blend.html" title="Blend on a phone"></iframe></div></div>
   <div><div class="head"><h2>Test</h2></div><div class="view" data-w="390" data-h="844"><iframe src="hero-test.html" title="Test on a phone"></iframe></div></div>
 </div>
 
 <h3>What changes</h3>
 <table>
-  <thead><tr><td></td><th scope="col">Original</th><th scope="col">Test</th></tr></thead>
+  <thead><tr><td></td><th scope="col">Original</th><th scope="col">Blend</th><th scope="col">Test</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Photo</th><td>Construction site, curved edge, right half</td><td>Truck and green dumpsters, full width, tinted</td></tr>
-    <tr><th scope="row">Text</th><td>Left side, with a two-sentence description</td><td>Centered, with one short line</td></tr>
-    <tr><th scope="row">Buttons</th><td>Rent your dumpster, Get a quote, Our services, See recent jobs</td><td>Get a quote</td></tr>
-    <tr><th scope="row">Under the photo</th><td>Four promises: delivery, pricing, rentals, service</td><td>Two links: compare sizes, find your city</td></tr>
-    <tr><th scope="row">Menu bar</th><td>Sand bar that stays on screen as you scroll</td><td>Sits on the photo and scrolls away</td></tr>
+    <tr><th scope="row">Photo</th><td>Construction site, curved edge, right half</td><td>Truck and green dumpsters, curved edge, right side, no tint</td><td>Truck and green dumpsters, full width, tinted</td></tr>
+    <tr><th scope="row">Text</th><td>Left side, with a two-sentence description</td><td>Left side, with one short line</td><td>Centered, with one short line</td></tr>
+    <tr><th scope="row">Buttons</th><td>Rent your dumpster, Get a quote, Our services, See recent jobs</td><td>Get a quote</td><td>Get a quote</td></tr>
+    <tr><th scope="row">Under the photo</th><td>Four promises: delivery, pricing, rentals, service</td><td>Two links: compare sizes, find your city</td><td>Two links: compare sizes, find your city</td></tr>
+    <tr><th scope="row">Menu bar</th><td>Sand bar that stays on screen as you scroll</td><td>Sand bar that stays on screen, with a phone button</td><td>Sits on the photo and scrolls away</td></tr>
   </tbody>
 </table>
 <script>
