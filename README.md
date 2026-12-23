@@ -1,30 +1,44 @@
-# Halo Hauling — gohalohauling.com
+# Halo Hauling website
 
-Website for Halo Hauling: roll-off dumpster rentals & construction debris solutions, Bay Area, CA.
+One-page website for Halo Hauling: roll-off dumpster rentals and debris hauling in the Bay Area, CA.
 
-- **Plan:** [docs/plan.md](docs/plan.md)
-- **What still needs confirming:** [docs/content-todo.md](docs/content-todo.md)
-- **Design direction:** [docs/design-direction.md](docs/design-direction.md)
-- **Instagram review:** [docs/instagram-review.md](docs/instagram-review.md)
+- **Preview:** https://rivvydivvy.github.io/HaloHauling/ (hidden from search engines)
+- **Planned address:** gohalohauling.com (not connected yet)
+- **Facts and open questions:** [docs/content-todo.md](docs/content-todo.md)
+- **Design notes:** [docs/design-direction.md](docs/design-direction.md)
+- **Original plan:** [docs/plan.md](docs/plan.md)
 
-## Edit from any device
-- **Quick text edits:** open the file on github.com → pencil icon → commit. The site redeploys automatically.
-- **Business info (phone, emails, cities, prices):** `src/site.ts`
-- **Photos:** upload to `public/images/` (names listed in content-todo.md)
-- **Pages:** `src/pages/*.astro`
+## Files
+| File | What it is |
+|---|---|
+| `index.html` | The whole page: text, styles and scripts |
+| `img/` | Photos and logos |
+| `share.jpg` | Picture shown when the link is shared |
+| `favicon.png` | Browser tab icon |
 
-## Status
-Planning only. The site has not been built yet; review docs/plan.md first.
+There is nothing to install or build.
 
-## Run locally (once built)
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # output in dist/
+## Branches
+| Branch | Use |
+|---|---|
+| `landing-page` | The working website. Make changes here. |
+| `gh-pages` | What the preview shows. Same page plus one `noindex` line. |
+| `hero-test` | Saved hero versions for comparison (`hero-compare.html`) |
+| `main` | Photo uploads and early planning notes |
+
+## See it on your computer
+Open `index.html` in a browser, or run this in the project folder and visit http://localhost:8123:
+
+```
+python -m http.server 8123 --bind 127.0.0.1
 ```
 
-## Hosting
-Cloudflare Pages (free): connect this repo, build command `npm run build`, output folder `dist`, then add the custom domain gohalohauling.com.
+## Update the preview
+A change on `landing-page` does not go live by itself. Copy `index.html`, `img/`, `favicon.png` and `share.jpg` to `gh-pages`, and keep this line in the `<head>` until launch:
+
+```html
+<meta name="robots" content="noindex">
+```
 
 ## Quote form
-Posts to Web3Forms and emails dispatch@. Set `formKey` in `src/site.ts`.
+The form opens the visitor's own email app, addressed to dispatch@gohalohauling.com. Confirm that address receives mail, or connect a form service, before launch.

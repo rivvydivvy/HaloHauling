@@ -15,6 +15,9 @@
 - Prices
 
 ## Still open
+- [ ] Dumpster color: the hero photo shows green dumpsters, every other photo shows blue. Which is real?
+- [ ] Quote form: it is addressed to dispatch@gohalohauling.com. Confirm that address receives mail
+- [ ] Hero: compare the current full-width version with the saved ones on the `hero-test` branch, then choose
 - [ ] Delivery notice: same-day, next-day, or how much notice?
 - [ ] Where quote requests should go (no Halo email yet): a private email, or text messages to the business phone?
 - [ ] Is there a 25-yard size? It was in an earlier list but not in the dimensions list, so it is off the site for now

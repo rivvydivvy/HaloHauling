@@ -1,5 +1,7 @@
 # Halo Hauling Website — Plan
 
+> **Original plan, kept for reference.** The site was built as a single static page (`index.html`) with no Astro and no build step. See the [README](../README.md) for how it works now.
+
 ## Context
 New Bay Area roll-off dumpster business (owners: you + your wife). Only presence today is Instagram @halohauling. Goal: a fast, mobile-first site on **gohalohauling.com** that turns visitors into quote requests, built in a GitHub repo so you can work from any device.
 

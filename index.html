@@ -75,14 +75,12 @@ ul, ol { list-style: none; }
 .nav__links a:hover { border-bottom-color: currentColor; }
 .nav__end { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
 .nav__end .btn { min-height: 44px; padding: 0 20px; font-size: 13px; white-space: nowrap; }
-.nav__phone { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap; font: 500 15px/1 var(--sans); }
-.nav__phone svg { width: 16px; height: 16px; fill: var(--forest); }
 .nav__toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--r); background: none; color: inherit; cursor: pointer; }
 @media (max-width: 1199px) { .nav__links { gap: 24px; } .nav__end { gap: 16px; } }
 @media (min-width: 1024px) and (max-width: 1139px) { .nav__links { gap: 18px; font-size: 14px; } .nav__end .btn { padding: 0 14px; } .nav__logo img { height: 38px; } }
 @media (max-width: 1023px) {
   .nav__bar { grid-template-columns: 1fr auto; }
-  .nav__links, .nav__phone { display: none; }
+  .nav__links { display: none; }
   .nav__toggle { display: inline-grid; place-items: center; }
   .nav.is-open .nav__links { display: flex; flex-direction: column; gap: 0; position: absolute; top: var(--nav); left: 0; right: 0;
     background: var(--sand); border-bottom: 1px solid var(--line); padding: 8px var(--gut) 24px; }
@@ -200,14 +198,10 @@ section { padding-block: clamp(80px, 11vw, 160px); }
 .sizes__head > div { grid-column: 1 / span 7; }
 .sizes__head .h2 { margin-top: 16px; }
 .sizes__head > p { grid-column: 9 / span 4; }
-.size-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
 .sizes__note { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font: 500 22px/1.3 var(--serif); }
 .size { border-top: 1px solid var(--forest); padding-top: 20px; }
-.size__n { font: 500 clamp(52px, 5.2vw, 76px)/.9 var(--serif); white-space: nowrap; }
-.size__n span { font: 500 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
 .size p + p { margin-top: 14px; }
-@media (max-width: 1023px) { .sizes__head > div, .sizes__head > p { grid-column: 1 / -1; } .size-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
-@media (max-width: 639px) { .size-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1023px) { .sizes__head > div, .sizes__head > p { grid-column: 1 / -1; } }
 
 /* materials */
 .materials { border-top: 1px solid var(--line); }
@@ -288,12 +282,13 @@ section { padding-block: clamp(80px, 11vw, 160px); }
 .sizer__num { font: 500 clamp(96px, 10vw, 148px)/.8 var(--serif); display: flex; align-items: flex-end; gap: 12px; }
 .sizer__num small { font: 500 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding-bottom: 10px; }
 .sizer__use { font: 500 clamp(22px, 2.4vw, 32px)/1.2 var(--serif); padding-bottom: 6px; }
-.sizer__detail .arrow-link { margin-bottom: 10px; }
+.sizer__detail .arrow-link { position: relative; margin-bottom: 10px; }
+.sizer__detail .arrow-link::after { content: ""; position: absolute; inset: -12px 0; }
 @media (max-width: 1359px) { .sizer__row { --k: 1.12; } }
 @media (max-width: 1099px) { .sizer__row { --k: .84; } }
 @media (max-width: 899px) { .sizer__row { --k: .68; gap: 8px; } .sizer__detail { grid-template-columns: 1fr; gap: 16px; } .sizer__detail .arrow-link { justify-self: start; } }
 @media (max-width: 699px) { .sizer__row { --k: .5; } }
-@media (max-width: 599px) { .sizer__person span { font-size: 10px; } }
+@media (max-width: 599px) { .sizer__person span { display: none; } }
 @media (max-width: 599px) { .sizer__row { --k: .34; gap: 5px; } .sizer__b { padding-bottom: 36px; min-width: 44px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; } .sizer__b span { font-size: 18px; } }
 
 /* questions */
@@ -827,17 +822,26 @@ section { padding-block: clamp(80px, 11vw, 160px); }
 
 
   const f = document.querySelector('.form'), status = f.querySelector('.form__status');
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  const day = f.querySelector('[type=date]');
+  day.min = today();
   f.addEventListener('submit', e => {
+    day.min = today();
     let first = null, n = 0;
     f.querySelectorAll('[required]').forEach(el => {
       const err = document.getElementById(el.getAttribute('aria-describedby'));
-      const bad = !el.value.trim();
+      const v = el.value.trim(), digits = v.replace(/\D/g, '').length;
+      const wrong = !v ? '' : el.type === 'tel' && digits < 10 ? 'Write the full phone number, with area code.'
+        : el.type === 'date' && v < el.min ? 'Choose today or a later day.' : '';
+      const bad = !v || !!wrong;
+      err.dataset.empty = err.dataset.empty || err.textContent;
+      err.textContent = wrong || err.dataset.empty;
       if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
       err.hidden = !bad;
       if (bad) { n++; first = first || el; }
     });
-    if (n) { e.preventDefault(); status.textContent = n === 1 ? 'One field needs an answer.' : n + ' fields need an answer.'; first.focus(); }
-    else status.textContent = 'Opening your email app to send the request.';
+    if (n) { e.preventDefault(); status.textContent = n === 1 ? 'Check one field above.' : 'Check ' + n + ' fields above.'; first.focus(); }
+    else status.textContent = 'Opening your email app to send the request. If nothing opens, call 408-442-1117.';
   });
 })();
 </script>

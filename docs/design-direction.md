@@ -1,6 +1,8 @@
 # Design Direction (taste-skill pass)
 
-Planning only. Nothing here is built yet. Produced with the taste-skill design rules (v2.5.1) against [plan.md](plan.md) and [instagram-review.md](instagram-review.md).
+> **What was built differs from this plan.** The live design is in `index.html`: one page instead of several, Cormorant Garamond headings instead of Newsreader, and a full-width tinted truck photo as the hero instead of the split layout. The palette and the "facts only" voice below still apply.
+
+Written before the site was built. Produced with the taste-skill design rules (v2.5.1) against [plan.md](plan.md) and [instagram-review.md](instagram-review.md).
 
 ## 1. What kind of site this is
 **Service (a trade).** People hire Halo Hauling. The skill treats that as: real photographs lead, flat colour, type, no flashy effects, one or two quiet photo-led "moments".
